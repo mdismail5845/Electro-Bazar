@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="register-wrapper">
+  <div class="register-form">
+
+    <div class="text">REGISTER</div>
+
+    <form method="POST">
+      {% csrf_token %}
+
+      <!-- First Name -->
+      <div class="field">
+        <div class="fas fa-user"></div>
+        <input type="text" name="first_name" placeholder="First Name" required>
+      </div>
+
+      <!-- Last Name -->
+      <div class="field">
+        <div class="fas fa-user"></div>
+        <input type="text" name="last_name" placeholder="Last Name" required>
+      </div>
+
+      <!-- Email -->
+      <div class="field">
+        <div class="fas fa-envelope"></div>
+        <input type="email" name="email" placeholder="Email" required>
+      </div>
+
+      <!-- Phone -->
+      <div class="field">
+        <div class="fas fa-phone"></div>
+        <input type="text" name="phone_number" placeholder="Phone Number" required>
+      </div>
+
+      <!-- Password -->
+      <div class="field">
+        <div class="fas fa-lock"></div>
+        <input type="password" name="password1" placeholder="Password" required>
+      </div>
+
+      <!-- Confirm Password -->
+      <div class="field">
+        <div class="fas fa-lock"></div>
+        <input type="password" name="password2" placeholder="Confirm Password" required>
+      </div>
+
+      <!-- Country -->
+      <div class="field">
+        <div class="fas fa-globe"></div>
+        <input type="text" name="country" placeholder="Country" value="Bangladesh" readonly>
+      </div>
+
+      <!-- Division -->
+      <div class="field">
+        <div class="fas fa-map"></div>
+        <select name="division" value="${d.name}" data-id="${d.id}" required>
+          <option value="${d.name}">Select Division</option>
+        </select>
+      </div>
+
+      <!-- District -->
+      <div class="field">
+        <div class="fas fa-map-marker-alt"></div>
+        <select name="district"  value="${d.name}" data-id="${d.id}" required>
+          <option value="">Select District</option>
+        </select>
+      </div>
+
+      <!-- Upazila -->
+      <div class="field">
+        <div class="fas fa-location-arrow"></div>
+        <select name="upazila"  value="${d.name}" data-id="${d.id}" required>
+          <option value="">Select Upazila</option>
+        </select>
+      </div>
+
+      <!-- Union -->
+      <div class="field">
+        <div class="fas fa-location-arrow"></div>
+        <select name="union"  value="${d.name}" data-id="${d.id}" required>
+          <option value="">Select Union</option>
+        </select>
+      </div>
+
+      <!-- Area -->
+      <div class="field">
+        <div class="fas fa-home"></div>
+        <input type="text" name="area" placeholder="Area / Village / Road" required>
+      </div>
+
+      <!-- ZIP Code -->
+      <div class="field">
+        <div class="fas fa-mail-bulk"></div>
+        <input type="text" name="zip_code" placeholder="ZIP Code (4 digits)" required>
+      </div>
+
+      <!-- Submit -->
+      <button class="auth_btn" type="submit">REGISTER</button>
+
+      <!-- Footer -->
+      <div class="link">
+        Already have an account?
+        <a href="{% url 'login' %}">Login</a>
+      </div>
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}
